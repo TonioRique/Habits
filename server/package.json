@@ -10,15 +10,17 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@fastify/cors": "^9.0.1",
-    "@prisma/client": "^5.16.1",
-    "fastify": "^4.28.0"
+    "@fastify/cors": "^11.4.3",
+    "@prisma/client": "^6.19.3",
+    "fastify": "^5.12.8",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^20.14.9",
-    "prisma": "^5.16.1",
-    "tsx": "^4.15.7",
-    "typescript": "^5.5.2"
+    "@types/node": "^20.19.0",
+    "prisma": "^6.19.3",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
