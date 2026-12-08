@@ -1,21 +1,14 @@
-import Fastify from "fastify";
-import cors from '@fastify/cors'
-import { PrismaClient } from '@prisma/client'
+import { buildApp } from "./app";
 
+const port = Number(process.env.PORT ?? 3333);
+const app = buildApp();
 
-const app = Fastify();
-const prisma = new PrismaClient();
-
-app.register(cors)
-
-app.get('/', async () => {
-    const habits = await prisma.habit.findMany()
-       
-    return habits
-})
-
-app.listen({
-    port: 3333,
-}).then(() => {
-    console.log('Server is running on port 3333!')
-})
+app
+  .listen({ port, host: "0.0.0.0" })
+  .then(() => {
+    console.log(`Server is running on port ${port}`);
+  })
+  .catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });
