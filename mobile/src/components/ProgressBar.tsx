@@ -16,6 +16,7 @@ export function ProgressBar({ label, completed, amount }: ProgressBarProps) {
         {completed} of {amount} completed
       </Text>
       <View
+        accessible
         role="progressbar"
         aria-label={label}
         aria-valuemin={0}
