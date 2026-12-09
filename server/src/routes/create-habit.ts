@@ -13,7 +13,6 @@ const createHabitBody = z.object({
     .refine((days) => new Set(days).size === days.length, {
       message: "Week days must be unique",
     }),
-  // The first day the habit counts. Defaults to today (UTC).
   startDate: dateOnly.optional(),
 });
 
@@ -24,9 +23,7 @@ export async function createHabitRoute(app: FastifyInstance) {
     const habit = await prisma.habit.create({
       data: {
         title,
-        created_at: startDate
-          ? parseDateOnly(startDate)
-          : startOfUtcDay(new Date()),
+        created_at: startDate ? parseDateOnly(startDate) : startOfUtcDay(new Date()),
         weekDays: {
           create: weekDays.map((weekDay) => ({ week_day: weekDay })),
         },

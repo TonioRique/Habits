@@ -1,8 +1,4 @@
-import {
-  useMutation,
-  useQuery,
-  useQueryClient,
-} from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, type DayDetails, type NewHabit, type SummaryDay } from "../lib/api";
 import type { DateOnly } from "../lib/date";
 
@@ -28,7 +24,6 @@ export function useCreateHabit() {
   return useMutation({
     mutationFn: (habit: NewHabit) => api.createHabit(habit),
     onSuccess: () => {
-      // A new habit changes the "possible" count of every day it applies to.
       return queryClient.invalidateQueries();
     },
   });
@@ -37,10 +32,6 @@ export function useCreateHabit() {
 type ToggleVariables = { habitId: string; date: DateOnly };
 type ToggleContext = { previousDay?: DayDetails; previousSummary?: SummaryDay[] };
 
-/**
- * Marks or unmarks a habit. The UI updates right away and rolls back if
- * the request fails.
- */
 export function useToggleHabit() {
   const queryClient = useQueryClient();
 
@@ -96,10 +87,7 @@ export function useToggleHabit() {
   });
 }
 
-export function upsertSummaryDay(
-  summary: SummaryDay[],
-  day: SummaryDay,
-): SummaryDay[] {
+export function upsertSummaryDay(summary: SummaryDay[], day: SummaryDay): SummaryDay[] {
   const others = summary.filter((item) => item.date !== day.date);
   return [...others, day].sort((a, b) => a.date.localeCompare(b.date));
 }

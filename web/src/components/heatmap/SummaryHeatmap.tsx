@@ -6,8 +6,8 @@ import { buildGrid, describeCell, type HeatmapCell, type Level, moveFocus } from
 const CELL = 14;
 const GAP = 4;
 const STEP = CELL + GAP;
-const LEFT = 30; // room for week day labels
-const TOP = 20; // room for month labels
+const LEFT = 30;
+const TOP = 20;
 
 const WEEK_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -24,7 +24,6 @@ type SummaryHeatmapProps = {
   today: DateOnly;
   weeks?: number;
   selectedDate?: DateOnly | null;
-  /** Called with the chosen day and its element, to anchor a popover. */
   onSelectDay: (date: DateOnly, element: SVGRectElement) => void;
 };
 
@@ -40,7 +39,6 @@ export function SummaryHeatmap({
   const cellRefs = useRef(new Map<DateOnly, SVGRectElement>());
   const helpId = useId();
 
-  // Keep the roving tab stop inside the visible range if `today` moves.
   const tabStop =
     focusedDate >= grid.firstDate && focusedDate <= grid.lastDate ? focusedDate : today;
 

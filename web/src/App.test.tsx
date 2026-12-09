@@ -9,7 +9,7 @@ import { API, server } from "./test/server";
 describe("App", () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ["Date"] });
-    vi.setSystemTime(new Date(2024, 5, 26, 12, 0)); // Wednesday
+    vi.setSystemTime(new Date(2024, 5, 26, 12, 0));
   });
 
   afterEach(() => {
@@ -40,7 +40,9 @@ describe("App", () => {
     await user.click(cell);
 
     const popover = await screen.findByRole("dialog");
-    expect(within(popover).getByRole("heading", { name: "June 24, 2024" })).toBeInTheDocument();
+    expect(
+      within(popover).getByRole("heading", { name: "June 24, 2024" }),
+    ).toBeInTheDocument();
     expect(await within(popover).findByRole("checkbox", { name: "Gym" })).toBeChecked();
 
     await user.keyboard("{Escape}");

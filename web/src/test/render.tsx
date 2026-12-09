@@ -18,9 +18,7 @@ export function renderWithClient(
   const queryClient = options?.queryClient ?? createTestQueryClient();
 
   function Wrapper({ children }: { children: ReactNode }) {
-    return (
-      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-    );
+    return <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>;
   }
 
   return { queryClient, ...render(ui, { wrapper: Wrapper, ...options }) };

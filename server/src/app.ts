@@ -23,7 +23,6 @@ export function buildApp() {
       });
     }
 
-    // Errors raised by Fastify itself, such as malformed JSON, carry a 4xx status.
     if (isClientError(error)) {
       return reply.status(error.statusCode).send({ message: error.message });
     }
@@ -35,9 +34,7 @@ export function buildApp() {
   return app;
 }
 
-function isClientError(
-  error: unknown,
-): error is { statusCode: number; message: string } {
+function isClientError(error: unknown): error is { statusCode: number; message: string } {
   return (
     error instanceof Error &&
     "statusCode" in error &&

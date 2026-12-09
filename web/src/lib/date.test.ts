@@ -1,9 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { addDays, formatLongDate, fromDateOnly, toDateOnly, today, weekDayOf } from "./date";
+import {
+  addDays,
+  formatLongDate,
+  fromDateOnly,
+  toDateOnly,
+  today,
+  weekDayOf,
+} from "./date";
 
 describe("date helpers", () => {
   it("uses the local calendar day, not UTC", () => {
-    // 23:30 local time must still be the same calendar day.
     expect(toDateOnly(new Date(2024, 5, 24, 23, 30))).toBe("2024-06-24");
     expect(today(new Date(2024, 5, 24, 0, 5))).toBe("2024-06-24");
   });

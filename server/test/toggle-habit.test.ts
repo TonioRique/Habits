@@ -7,7 +7,6 @@ describe("PATCH /habits/:id/toggle", () => {
   const app = buildApp();
 
   beforeEach(() => {
-    // "Now" is Wednesday afternoon, UTC.
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2024-06-26T15:00:00Z"));
   });
@@ -63,7 +62,11 @@ describe("PATCH /habits/:id/toggle", () => {
   });
 
   it("rejects a day before the habit started", async () => {
-    const id = await createHabit(app, { title: "Gym", weekDays: [1], startDate: TUESDAY });
+    const id = await createHabit(app, {
+      title: "Gym",
+      weekDays: [1],
+      startDate: TUESDAY,
+    });
 
     const response = await toggleHabit(app, id, MONDAY);
 

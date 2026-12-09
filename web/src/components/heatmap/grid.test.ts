@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildGrid, levelFor, moveFocus } from "./grid";
 
-// 2024-06-26 is a Wednesday.
 const TODAY = "2024-06-26";
 
 describe("levelFor", () => {
@@ -31,7 +30,6 @@ describe("buildGrid", () => {
   it("leaves out days after today", () => {
     const grid = buildGrid([], TODAY, 2);
 
-    // One full week plus Sunday to Wednesday.
     expect(grid.cells).toHaveLength(7 + 4);
   });
 
@@ -46,7 +44,6 @@ describe("buildGrid", () => {
   });
 
   it("labels the column where each month starts", () => {
-    // First column is the week of 2024-04-07, so April gets 4 columns.
     const grid = buildGrid([], TODAY, 12);
 
     expect(grid.months).toEqual([
@@ -57,7 +54,6 @@ describe("buildGrid", () => {
   });
 
   it("drops a crowded label on the first column", () => {
-    // First column is the week of 2024-04-21: April would get only 2 columns.
     const grid = buildGrid([], TODAY, 10);
 
     expect(grid.months.map((month) => month.label)).toEqual(["May", "Jun"]);

@@ -55,7 +55,6 @@ describe("DayHabitsList", () => {
 
     await user.click(await screen.findByRole("checkbox", { name: "Gym" }));
 
-    // Optimistic: checked before the server answers.
     expect(screen.getByRole("checkbox", { name: "Gym" })).toBeChecked();
     expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "100");
     await waitFor(() => expect(toggled).toEqual({ id: "gym", body: { date: DATE } }));
@@ -65,7 +64,10 @@ describe("DayHabitsList", () => {
     mockDay();
     server.use(
       http.patch(`${API}/habits/:id/toggle`, () =>
-        HttpResponse.json({ message: "Habit is not scheduled for this day" }, { status: 422 }),
+        HttpResponse.json(
+          { message: "Habit is not scheduled for this day" },
+          { status: 422 },
+        ),
       ),
     );
     const user = userEvent.setup();
@@ -83,7 +85,9 @@ describe("DayHabitsList", () => {
     mockDay({ possibleHabits: [], completedHabits: [] });
     renderWithClient(<DayHabitsList date={DATE} />);
 
-    expect(await screen.findByText("No habits were scheduled for this day.")).toBeInTheDocument();
+    expect(
+      await screen.findByText("No habits were scheduled for this day."),
+    ).toBeInTheDocument();
   });
 
   it("shows an error when the day cannot be loaded", async () => {

@@ -7,7 +7,6 @@ export default defineConfig({
     },
     globalSetup: ["./test/global-setup.ts"],
     setupFiles: ["./test/setup.ts"],
-    // All test files share one SQLite database, so they must not run in parallel.
     fileParallelism: false,
   },
 });

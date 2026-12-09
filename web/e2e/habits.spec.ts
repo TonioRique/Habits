@@ -10,7 +10,6 @@ const WEEK_DAYS = [
   "Saturday",
 ];
 
-/** The browser's local today as shown in cell labels, e.g. "December 8, 2026". */
 async function todayLabel(page: Page) {
   return page.evaluate(() =>
     new Date().toLocaleDateString("en-US", {
@@ -47,17 +46,17 @@ test("create a habit, complete it today and see the heatmap update", async ({ pa
   const popover = page.getByRole("dialog");
   const habit = popover.getByRole("checkbox", { name: "Drink water" });
   await expect(habit).not.toBeChecked();
-  // The checkbox follows the query cache, which updates a few milliseconds
-  // after the click (once in-flight fetches are cancelled). check() asserts
-  // immediately, so click and let the retrying assertion wait instead.
+  const saved = page.waitForResponse(
+    (response) => response.url().includes("/toggle") && response.ok(),
+  );
   await habit.click();
   await expect(habit).toBeChecked();
+  await saved;
 
   await expect(popover.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "100");
   await expect(todayCell).toHaveAccessibleName(/1 of 1 habits completed/);
   await expect(todayCell).toHaveAttribute("data-level", "4");
 
-  // The change was saved on the server.
   await page.reload();
   await expect(
     page.getByRole("gridcell", { name: new RegExp(`${today}: 1 of 1 habits completed`) }),
@@ -68,14 +67,15 @@ test("complete a habit using only the keyboard", async ({ page }) => {
   await page.goto("/");
   await createHabitForToday(page, "Read a chapter");
 
-  // From the "New habit" button, Tab reaches the heatmap's single tab stop: today.
   await page.keyboard.press("Tab");
   const today = await todayLabel(page);
   const todayCell = page.getByRole("gridcell", { name: new RegExp(today) });
   await expect(todayCell).toBeFocused();
 
   await page.keyboard.press("Enter");
-  const habit = page.getByRole("dialog").getByRole("checkbox", { name: "Read a chapter" });
+  const habit = page
+    .getByRole("dialog")
+    .getByRole("checkbox", { name: "Read a chapter" });
   await habit.focus();
   await page.keyboard.press("Space");
   await expect(habit).toBeChecked();

@@ -43,7 +43,6 @@ export function NewHabitForm({ onCreated }: NewHabitFormProps) {
     if (nextErrors.title || nextErrors.weekDays) return;
 
     createHabit.mutate(
-      // The habit starts on the user's local today, not the server's.
       { title: title.trim(), weekDays, startDate: today() },
       { onSuccess: onCreated },
     );

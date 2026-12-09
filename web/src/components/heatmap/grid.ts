@@ -12,7 +12,7 @@ export type Level = 0 | 1 | 2 | 3 | 4;
 export type HeatmapCell = {
   date: DateOnly;
   column: number;
-  row: number; // 0 = Sunday … 6 = Saturday
+  row: number;
   completed: number;
   amount: number;
   level: Level;
@@ -27,7 +27,6 @@ export type HeatmapGrid = {
   lastDate: DateOnly;
 };
 
-/** Maps a completion ratio to one of five color steps. */
 export function levelFor(completed: number, amount: number): Level {
   if (completed <= 0 || amount <= 0) return 0;
   const ratio = Math.min(completed / amount, 1);
@@ -36,10 +35,6 @@ export function levelFor(completed: number, amount: number): Level {
 
 const monthName = new Intl.DateTimeFormat("en-US", { month: "short" });
 
-/**
- * Lays out `weeks` columns ending with the week that contains `today`.
- * Days after `today` are left out.
- */
 export function buildGrid(
   summary: SummaryDay[],
   today: DateOnly,
@@ -57,9 +52,6 @@ export function buildGrid(
     const weekStart = addDays(firstDate, column * 7);
     const month = fromDateOnly(weekStart).getMonth();
 
-    // Label a column when a new month starts. Labels need about 3 columns of
-    // room: a crowded label on the first (partial) month gives way to the
-    // next one; any other crowded label is skipped.
     if (month !== previousMonth) {
       const label = { column, label: monthName.format(fromDateOnly(weekStart)) };
       const lastLabel = months.at(-1);
@@ -80,14 +72,20 @@ export function buildGrid(
       const completed = day?.completed ?? 0;
       const amount = day?.amount ?? 0;
 
-      cells.push({ date, column, row, completed, amount, level: levelFor(completed, amount) });
+      cells.push({
+        date,
+        column,
+        row,
+        completed,
+        amount,
+        level: levelFor(completed, amount),
+      });
     }
   }
 
   return { cells, months, firstDate, lastDate: today };
 }
 
-/** The date reached by an arrow key, clamped to the visible range. */
 export function moveFocus(
   date: DateOnly,
   key: string,
@@ -112,12 +110,10 @@ export function moveFocus(
   return next;
 }
 
-/** Accessible name of a day, e.g. "Monday, June 24, 2024: 2 of 4 habits completed". */
 export function describeCell(
   cell: Pick<HeatmapCell, "date" | "completed" | "amount">,
 ): string {
   const date = formatLongDate(cell.date);
-  // Days missing from the summary had no activity; their schedule is unknown here.
   if (cell.completed === 0) return `${date}: no habits completed`;
   return `${date}: ${cell.completed} of ${cell.amount} habits completed`;
 }
