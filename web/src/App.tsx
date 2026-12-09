@@ -1,14 +1,7 @@
-import './styles/global.css';
-
-import Habit from './components/Habit'
-
-function App() {
-
+export function App() {
   return (
-    <>
-      <Habit />
-    </>
-  )
+    <main className="flex min-h-screen items-center justify-center">
+      <h1 className="text-3xl font-extrabold">Habits</h1>
+    </main>
+  );
 }
-
-export default App
