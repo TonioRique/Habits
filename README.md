@@ -1,5 +1,7 @@
 # Habits
 
+[![CI](https://github.com/TonioRique/Habits/actions/workflows/ci.yml/badge.svg)](https://github.com/TonioRique/Habits/actions/workflows/ci.yml)
+
 A habit tracker with a REST API, a web app and a mobile app, written in TypeScript.
 
 > Based on a course project, extended with a reworked API, an accessible SVG heatmap, optimistic updates, time zone handling and automated tests. Work in progress: the mobile app and deployment are next.
@@ -71,6 +73,8 @@ cd web && npx playwright install chromium   # once
 cd web && npm run test:e2e       # end-to-end: starts the API and the web build itself
 ```
 
+Lint and formatting: `npm run lint` and `npm run format:check` in `server/` and `web/`. GitHub Actions runs all of the above on every push and pull request.
+
 The end-to-end tests start their own API on port 3334 with a fresh database, so they do not touch your local data.
 
 ## Accessibility
@@ -106,5 +110,5 @@ Errors: `400` for invalid input (with Zod `issues`), `404` for an unknown habit,
 - [x] API routes with tests
 - [x] Web app with unit and end-to-end tests
 - [ ] Mobile app
-- [ ] ESLint and Prettier everywhere, GitHub Actions
+- [x] ESLint, Prettier and GitHub Actions for the server and web
 - [ ] Deployment
