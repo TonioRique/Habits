@@ -4,6 +4,7 @@ import { ZodError } from "zod";
 import { createHabitRoute } from "./routes/create-habit";
 import { dayRoute } from "./routes/day";
 import { toggleHabitRoute } from "./routes/toggle-habit";
+import { summaryRoute } from "./routes/summary";
 
 export function buildApp() {
   const app = Fastify();
@@ -12,6 +13,7 @@ export function buildApp() {
   app.register(createHabitRoute);
   app.register(dayRoute);
   app.register(toggleHabitRoute);
+  app.register(summaryRoute);
 
   app.setErrorHandler((error, _request, reply) => {
     if (error instanceof ZodError) {
