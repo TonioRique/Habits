@@ -9,7 +9,7 @@ import { API, server } from "./test/server";
 describe("App", () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ["Date"] });
-    vi.setSystemTime(new Date(2024, 5, 26, 12, 0)); // Wednesday
+    vi.setSystemTime(new Date(2024, 5, 26, 12, 0));
   });
 
   afterEach(() => {

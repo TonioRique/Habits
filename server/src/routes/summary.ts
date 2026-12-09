@@ -20,7 +20,6 @@ export async function summaryRoute(app: FastifyInstance) {
     return days.map((day) => ({
       date: toDateOnly(day.date),
       completed: day._count.dayHabits,
-      // Habits that existed and were scheduled for this week day.
       amount: habits.filter(
         (habit) =>
           habit.created_at <= day.date &&

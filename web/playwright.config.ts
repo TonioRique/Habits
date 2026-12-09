@@ -5,7 +5,6 @@ const WEB_URL = "http://localhost:5174";
 
 export default defineConfig({
   testDir: "./e2e",
-  // The tests share one database, so they run one at a time.
   workers: 1,
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
@@ -25,7 +24,6 @@ export default defineConfig({
       timeout: 60_000,
     },
     {
-      // Tests the production build, as deployed.
       command: "npx vite build && npx vite preview --port 5174 --strictPort",
       url: WEB_URL,
       reuseExistingServer: false,

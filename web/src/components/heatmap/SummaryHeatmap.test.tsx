@@ -3,7 +3,6 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { SummaryHeatmap } from "./SummaryHeatmap";
 
-// 2024-06-26 is a Wednesday.
 const TODAY = "2024-06-26";
 
 function setup(props: Partial<Parameters<typeof SummaryHeatmap>[0]> = {}) {
@@ -62,7 +61,6 @@ describe("SummaryHeatmap", () => {
     await user.keyboard("{ArrowLeft}");
     expect(screen.getByRole("gridcell", { name: /June 18/ })).toHaveFocus();
 
-    // Tabbing away and back returns to the last focused day.
     await user.tab();
     await user.tab({ shift: true });
     expect(screen.getByRole("gridcell", { name: /June 18/ })).toHaveFocus();

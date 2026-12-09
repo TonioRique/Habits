@@ -9,7 +9,6 @@ type DayPopoverProps = {
   onClose: () => void;
 };
 
-/** Details of one day, anchored to its cell in the heatmap. */
 export function DayPopover({ date, anchorRef, onClose }: DayPopoverProps) {
   const [weekDay, ...rest] = date ? formatLongDate(date).split(", ") : [];
 
@@ -22,7 +21,6 @@ export function DayPopover({ date, anchorRef, onClose }: DayPopoverProps) {
           sideOffset={8}
           collisionPadding={16}
           onCloseAutoFocus={(event) => {
-            // Return focus to the day cell instead of the document body.
             event.preventDefault();
             anchorRef.current?.focus();
           }}

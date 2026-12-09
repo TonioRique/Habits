@@ -1,6 +1,3 @@
-// The API speaks in calendar days ("YYYY-MM-DD"). In the browser we build
-// those from the user's local calendar, so "today" is the user's today.
-
 export type DateOnly = string;
 
 export function toDateOnly(date: Date): DateOnly {
@@ -10,7 +7,6 @@ export function toDateOnly(date: Date): DateOnly {
   return `${year}-${month}-${day}`;
 }
 
-/** Parses "YYYY-MM-DD" as a local date at midnight. */
 export function fromDateOnly(value: DateOnly): Date {
   const [year, month, day] = value.split("-").map(Number);
   return new Date(year ?? 0, (month ?? 1) - 1, day ?? 1);

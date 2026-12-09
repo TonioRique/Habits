@@ -15,7 +15,6 @@ async function openDialog() {
 
 describe("NewHabitDialog", () => {
   beforeEach(() => {
-    // Late evening in local time: the habit must start on this local day.
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date(2024, 5, 24, 23, 30));
   });

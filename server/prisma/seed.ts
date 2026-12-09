@@ -13,7 +13,6 @@ const habits = [
   { title: "Sleep 8 hours", weekDays: EVERY_DAY, startDaysAgo: 10 },
 ];
 
-// Deterministic "random" so the seeded history is the same on every run.
 function completedOn(habitIndex: number, daysAgo: number): boolean {
   return (habitIndex * 7 + daysAgo * 3) % 5 !== 0;
 }
@@ -24,8 +23,6 @@ async function main() {
   await prisma.day.deleteMany();
   await prisma.habit.deleteMany();
 
-  // The local calendar day of whoever runs the seed. Using the UTC day would
-  // fill in "today" as history when seeding in the evening west of UTC.
   const today = parseDateOnly(new Date().toLocaleDateString("en-CA"));
 
   const created = await Promise.all(
@@ -42,7 +39,6 @@ async function main() {
     ),
   );
 
-  // Fill in the past 30 days, leaving today for the user to complete.
   for (let daysAgo = 30; daysAgo >= 1; daysAgo--) {
     const date = addDays(today, -daysAgo);
 

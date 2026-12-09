@@ -7,7 +7,6 @@ describe("PATCH /habits/:id/toggle", () => {
   const app = buildApp();
 
   beforeEach(() => {
-    // "Now" is Wednesday afternoon, UTC.
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2024-06-26T15:00:00Z"));
   });

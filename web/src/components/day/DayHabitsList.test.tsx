@@ -55,7 +55,6 @@ describe("DayHabitsList", () => {
 
     await user.click(await screen.findByRole("checkbox", { name: "Gym" }));
 
-    // Optimistic: checked before the server answers.
     expect(screen.getByRole("checkbox", { name: "Gym" })).toBeChecked();
     expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "100");
     await waitFor(() => expect(toggled).toEqual({ id: "gym", body: { date: DATE } }));

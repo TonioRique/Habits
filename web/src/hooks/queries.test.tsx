@@ -58,7 +58,6 @@ describe("useToggleHabit", () => {
       http.patch(`${API}/habits/:id/toggle`, () =>
         HttpResponse.json({ message: "Nope" }, { status: 422 }),
       ),
-      // Refetches after the error keep returning the original state.
       http.get(`${API}/day`, () => HttpResponse.json(day)),
       http.get(`${API}/summary`, () => HttpResponse.json([])),
     );

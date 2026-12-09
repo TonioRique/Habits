@@ -1,6 +1,5 @@
 import type { FastifyInstance } from "fastify";
 
-// Reference week used across tests: 2024-06-24 is a Monday (week day 1).
 export const MONDAY = "2024-06-24";
 export const TUESDAY = "2024-06-25";
 export const WEDNESDAY = "2024-06-26";

@@ -13,7 +13,6 @@ const createHabitBody = z.object({
     .refine((days) => new Set(days).size === days.length, {
       message: "Week days must be unique",
     }),
-  // The first day the habit counts. Defaults to today (UTC).
   startDate: dateOnly.optional(),
 });
 

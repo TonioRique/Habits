@@ -10,8 +10,6 @@ afterEach(() => {
 });
 afterAll(() => server.close());
 
-// jsdom has no layout engine. Radix's popover measures its anchor with
-// ResizeObserver, so tests get a no-op version.
 globalThis.ResizeObserver ??= class {
   observe() {}
   unobserve() {}

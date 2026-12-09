@@ -1,4 +1,3 @@
-// Starts the real API against a fresh SQLite database for end-to-end tests.
 import { execSync, spawn } from "node:child_process";
 import { rmSync } from "node:fs";
 import { dirname, resolve } from "node:path";

@@ -28,7 +28,6 @@ export function useCreateHabit() {
   return useMutation({
     mutationFn: (habit: NewHabit) => api.createHabit(habit),
     onSuccess: () => {
-      // A new habit changes the "possible" count of every day it applies to.
       return queryClient.invalidateQueries();
     },
   });
@@ -37,10 +36,6 @@ export function useCreateHabit() {
 type ToggleVariables = { habitId: string; date: DateOnly };
 type ToggleContext = { previousDay?: DayDetails; previousSummary?: SummaryDay[] };
 
-/**
- * Marks or unmarks a habit. The UI updates right away and rolls back if
- * the request fails.
- */
 export function useToggleHabit() {
   const queryClient = useQueryClient();
 
