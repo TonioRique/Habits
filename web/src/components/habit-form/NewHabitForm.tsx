@@ -1,18 +1,13 @@
 import { type FormEvent, useId, useState } from "react";
 import { useCreateHabit } from "../../hooks/queries";
-import { today } from "@habits/shared";
-
-const WEEK_DAYS = [
-  "Sunday",
-  "Monday",
-  "Tuesday",
-  "Wednesday",
-  "Thursday",
-  "Friday",
-  "Saturday",
-];
-
-type Errors = { title?: string; weekDays?: string };
+import {
+  hasErrors,
+  type HabitFormErrors,
+  today,
+  toggleWeekDay,
+  validateHabitForm,
+  WEEK_DAYS,
+} from "@habits/shared";
 
 type NewHabitFormProps = {
   onCreated: () => void;
@@ -21,26 +16,16 @@ type NewHabitFormProps = {
 export function NewHabitForm({ onCreated }: NewHabitFormProps) {
   const [title, setTitle] = useState("");
   const [weekDays, setWeekDays] = useState<number[]>([]);
-  const [errors, setErrors] = useState<Errors>({});
+  const [errors, setErrors] = useState<HabitFormErrors>({});
   const createHabit = useCreateHabit();
   const id = useId();
-
-  function toggleWeekDay(weekDay: number) {
-    setWeekDays((current) =>
-      current.includes(weekDay)
-        ? current.filter((day) => day !== weekDay)
-        : [...current, weekDay].sort((a, b) => a - b),
-    );
-  }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const nextErrors: Errors = {};
-    if (!title.trim()) nextErrors.title = "Enter a habit.";
-    if (weekDays.length === 0) nextErrors.weekDays = "Choose at least one day.";
+    const nextErrors = validateHabitForm(title, weekDays);
     setErrors(nextErrors);
-    if (nextErrors.title || nextErrors.weekDays) return;
+    if (hasErrors(nextErrors)) return;
 
     createHabit.mutate(
       { title: title.trim(), weekDays, startDate: today() },
@@ -82,7 +67,7 @@ export function NewHabitForm({ onCreated }: NewHabitFormProps) {
             <input
               type="checkbox"
               checked={weekDays.includes(weekDay)}
-              onChange={() => toggleWeekDay(weekDay)}
+              onChange={() => setWeekDays((current) => toggleWeekDay(current, weekDay))}
               className="size-5 cursor-pointer accent-green-500"
             />
             <span>{name}</span>
