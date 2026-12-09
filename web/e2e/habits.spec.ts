@@ -46,8 +46,12 @@ test("create a habit, complete it today and see the heatmap update", async ({ pa
   const popover = page.getByRole("dialog");
   const habit = popover.getByRole("checkbox", { name: "Drink water" });
   await expect(habit).not.toBeChecked();
+  const saved = page.waitForResponse(
+    (response) => response.url().includes("/toggle") && response.ok(),
+  );
   await habit.click();
   await expect(habit).toBeChecked();
+  await saved;
 
   await expect(popover.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "100");
   await expect(todayCell).toHaveAccessibleName(/1 of 1 habits completed/);
