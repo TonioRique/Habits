@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildGrid, levelFor, moveFocus } from "./grid";
+import { buildGrid, levelFor, moveFocus } from "./heatmap";
 
 const TODAY = "2024-06-26";
 

@@ -3,7 +3,7 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import { delay, http, HttpResponse } from "msw";
 import type { ReactNode } from "react";
 import { describe, expect, it } from "vitest";
-import type { DayDetails, SummaryDay } from "../lib/api";
+import type { DayDetails, SummaryDay } from "@habits/shared";
 import { createTestQueryClient } from "../test/render";
 import { API, server } from "../test/server";
 import { queryKeys, upsertSummaryDay, useToggleHabit } from "./queries";

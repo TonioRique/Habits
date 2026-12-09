@@ -1,5 +1,5 @@
 import { useDay, useToggleHabit } from "../../hooks/queries";
-import type { DateOnly } from "../../lib/date";
+import type { DateOnly } from "@habits/shared";
 import { ProgressBar } from "./ProgressBar";
 
 type DayHabitsListProps = {

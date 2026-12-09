@@ -1,6 +1,6 @@
 import { type FormEvent, useId, useState } from "react";
 import { useCreateHabit } from "../../hooks/queries";
-import { today } from "../../lib/date";
+import { today } from "@habits/shared";
 
 const WEEK_DAYS = [
   "Sunday",
