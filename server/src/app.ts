@@ -9,7 +9,7 @@ import { summaryRoute } from "./routes/summary";
 export function buildApp() {
   const app = Fastify();
 
-  app.register(cors);
+  app.register(cors, { methods: ["GET", "POST", "PATCH"] });
   app.register(createHabitRoute);
   app.register(dayRoute);
   app.register(toggleHabitRoute);

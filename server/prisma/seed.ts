@@ -1,5 +1,5 @@
 import { PrismaClient } from "@prisma/client";
-import { addDays, startOfUtcDay } from "../src/lib/date";
+import { addDays, parseDateOnly } from "../src/lib/date";
 
 const prisma = new PrismaClient();
 
@@ -24,7 +24,9 @@ async function main() {
   await prisma.day.deleteMany();
   await prisma.habit.deleteMany();
 
-  const today = startOfUtcDay(new Date());
+  // The local calendar day of whoever runs the seed. Using the UTC day would
+  // fill in "today" as history when seeding in the evening west of UTC.
+  const today = parseDateOnly(new Date().toLocaleDateString("en-CA"));
 
   const created = await Promise.all(
     habits.map((habit) =>
