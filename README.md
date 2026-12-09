@@ -21,61 +21,54 @@ A habit tracker with a REST API, a web app and a mobile app, written in TypeScri
 
 ## Structure
 
-| Folder    | Stack                                                                               |
-| --------- | ----------------------------------------------------------------------------------- |
-| `server/` | Node.js, Fastify, Prisma, SQLite, Zod, Vitest                                       |
-| `web/`    | React, TypeScript, Vite, Tailwind CSS, TanStack Query, Radix UI, Vitest, Playwright |
-| `mobile/` | React Native, Expo, NativeWind (not updated yet)                                    |
+| Folder             | Stack                                                                                      |
+| ------------------ | ------------------------------------------------------------------------------------------ |
+| `server/`          | Node.js, Fastify, Prisma, SQLite, Zod, Vitest                                              |
+| `packages/shared/` | Dates, heatmap layout, API client and TanStack Query hooks used by the web and mobile apps |
+| `web/`             | React, TypeScript, Vite, Tailwind CSS, TanStack Query, Radix UI, Vitest, Playwright        |
+| `mobile/`          | React Native, Expo, NativeWind (not updated yet)                                           |
 
 ## Running locally
 
-Requirements: Node.js 20.19 or newer (tested with 24) and npm.
-
-### Server
+Requirements: Node.js 20.19 or newer (tested with 24) and npm. The repository is an npm workspace, so dependencies are installed once from the root.
 
 ```bash
-cd server
-cp .env.example .env     # on Windows PowerShell: copy .env.example .env
 npm install
-npx prisma migrate dev   # creates the SQLite database and seeds sample data
-npm run dev              # http://localhost:3333
+
+cp server/.env.example server/.env    # on Windows PowerShell: copy server.env.example server.env
+npx -w server prisma migrate dev      # creates the SQLite database and seeds sample data
+
+npm run dev:server                    # API on http://localhost:3333
+npm run dev:web                       # web app on http://localhost:5173 (in another terminal)
 ```
 
-To reset the sample data at any time: `npx prisma db seed`.
+To reset the sample data at any time: `npx -w server prisma db seed`.
 
-### Web
-
-With the server running:
-
-```bash
-cd web
-npm install
-npm run dev              # http://localhost:5173
-```
-
-The web app calls `http://localhost:3333` by default. To use another API, copy `.env.example` to `.env` and change `VITE_API_URL`.
+The web app calls `http://localhost:3333` by default. To use another API, copy `web/.env.example` to `web/.env` and change `VITE_API_URL`.
 
 ### Mobile
 
 ```bash
 cd mobile
 npm install
-npm start                # open with Expo Go or an emulator
+npm start                             # open with Expo Go or an emulator
 ```
 
 ## Testing
 
-```bash
-cd server && npm test            # API tests (use a separate test.db)
+From the root:
 
-cd web && npm test               # component and hook tests
-cd web && npx playwright install chromium   # once
-cd web && npm run test:e2e       # end-to-end: starts the API and the web build itself
+```bash
+npm test                              # unit tests for shared, server and web
+npm run lint
+npm run typecheck
+npm run format:check
+
+npx -w web playwright install chromium   # once
+npm run test:e2e -w web               # end-to-end: starts the API and the web build itself
 ```
 
-Lint and formatting: `npm run lint` and `npm run format:check` in `server/` and `web/`. GitHub Actions runs all of the above on every push and pull request.
-
-The end-to-end tests start their own API on port 3334 with a fresh database, so they do not touch your local data.
+The server tests use a separate `test.db`, and the end-to-end tests start their own API on port 3334 with a fresh database, so neither touches your local data. GitHub Actions runs all of the above on every push and pull request.
 
 ## Accessibility
 
