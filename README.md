@@ -2,15 +2,28 @@
 
 A habit tracker with a REST API, a web app and a mobile app, written in TypeScript.
 
-> Based on a course project, being extended with full features, tests, CI and deployment. Work in progress.
+> Based on a course project, extended with a reworked API, an accessible SVG heatmap, optimistic updates, time zone handling and automated tests. Work in progress: the mobile app and deployment are next.
+
+![Habit heatmap](docs/home.png)
+
+![Day details with the habit checklist](docs/day.png)
+
+## What I added to the course project
+
+- **API**: all routes rebuilt with Zod validation and clear error codes (400, 404, 422), the summary rewritten without SQLite-only raw SQL, and 32 Vitest tests against an isolated test database.
+- **Time zones**: days are calendar dates, not timestamps. The browser sends its local date, so a habit checked at 23:30 in São Paulo counts for that day, even though it is already the next day in UTC. Both unit and end-to-end tests cover this case.
+- **Accessible SVG heatmap**, built from scratch: it works as an ARIA grid with one tab stop, arrow key navigation and a spoken label for every day.
+- **Optimistic updates**: checking a habit updates the checklist, progress bar and heatmap at once, and rolls back with a message if the server rejects it.
+- **Tests**: Vitest, Testing Library and MSW for the web components; Playwright end-to-end tests that run the production build against the real API.
+- **Upgrades and cleanup**: React 19, Vite 8, Tailwind 4, Fastify 5, Prisma 6. Removed a committed `node_modules`, a local database and IDE files from the repository.
 
 ## Structure
 
 | Folder | Stack |
 |---|---|
-| `server/` | Node.js, Fastify, Prisma, SQLite |
-| `web/` | React, Vite, Tailwind CSS |
-| `mobile/` | React Native, Expo, NativeWind |
+| `server/` | Node.js, Fastify, Prisma, SQLite, Zod, Vitest |
+| `web/` | React, TypeScript, Vite, Tailwind CSS, TanStack Query, Radix UI, Vitest, Playwright |
+| `mobile/` | React Native, Expo, NativeWind (not updated yet) |
 
 ## Running locally
 
@@ -20,18 +33,25 @@ Requirements: Node.js 20.19 or newer (tested with 24) and npm.
 
 ```bash
 cd server
+cp .env.example .env     # on Windows PowerShell: copy .env.example .env
 npm install
-npx prisma migrate dev   # creates the local SQLite database
+npx prisma migrate dev   # creates the SQLite database and seeds sample data
 npm run dev              # http://localhost:3333
 ```
 
+To reset the sample data at any time: `npx prisma db seed`.
+
 ### Web
+
+With the server running:
 
 ```bash
 cd web
 npm install
-npm run dev
+npm run dev              # http://localhost:5173
 ```
+
+The web app calls `http://localhost:3333` by default. To use another API, copy `.env.example` to `.env` and change `VITE_API_URL`.
 
 ### Mobile
 
@@ -40,6 +60,32 @@ cd mobile
 npm install
 npm start                # open with Expo Go or an emulator
 ```
+
+## Testing
+
+```bash
+cd server && npm test            # API tests (use a separate test.db)
+
+cd web && npm test               # component and hook tests
+cd web && npx playwright install chromium   # once
+cd web && npm run test:e2e       # end-to-end: starts the API and the web build itself
+```
+
+The end-to-end tests start their own API on port 3334 with a fresh database, so they do not touch your local data.
+
+## Accessibility
+
+The heatmap can be used without a mouse:
+
+| Key | Action |
+|---|---|
+| `Tab` | Move into the heatmap (lands on the last focused day, today by default) |
+| Arrow keys | Previous or next day (up/down), previous or next week (left/right) |
+| `Home` / `End` | First visible day / today |
+| `Enter` / `Space` | Open the day's checklist |
+| `Esc` | Close the checklist and return to the day |
+
+Each day is announced as, for example, "Monday, June 24, 2024: 2 of 4 habits completed".
 
 ## API
 
@@ -57,8 +103,8 @@ Errors: `400` for invalid input (with Zod `issues`), `404` for an unknown habit,
 ## Status
 
 - [x] Database schema and migrations
-- [x] API routes (create habit, day view, toggle, summary) with tests
-- [ ] Web screens
-- [ ] Mobile screens
-- [ ] Tests and CI
+- [x] API routes with tests
+- [x] Web app with unit and end-to-end tests
+- [ ] Mobile app
+- [ ] ESLint and Prettier everywhere, GitHub Actions
 - [ ] Deployment
