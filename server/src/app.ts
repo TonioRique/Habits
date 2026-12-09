@@ -2,6 +2,7 @@ import Fastify from "fastify";
 import cors from "@fastify/cors";
 import { ZodError } from "zod";
 import { createHabitRoute } from "./routes/create-habit";
+import { dayRoute } from "./routes/day";
 import { toggleHabitRoute } from "./routes/toggle-habit";
 
 export function buildApp() {
@@ -9,6 +10,7 @@ export function buildApp() {
 
   app.register(cors);
   app.register(createHabitRoute);
+  app.register(dayRoute);
   app.register(toggleHabitRoute);
 
   app.setErrorHandler((error, _request, reply) => {
