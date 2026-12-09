@@ -26,8 +26,8 @@ async function main() {
   const today = parseDateOnly(new Date().toLocaleDateString("en-CA"));
 
   const created = await Promise.all(
-    habits.map((habit) =>
-      prisma.habit.create({
+    habits.map(async (habit) => {
+      const record = await prisma.habit.create({
         data: {
           title: habit.title,
           created_at: addDays(today, -habit.startDaysAgo),
@@ -35,19 +35,20 @@ async function main() {
             create: habit.weekDays.map((weekDay) => ({ week_day: weekDay })),
           },
         },
-      }),
-    ),
+      });
+      return { ...habit, id: record.id };
+    }),
   );
 
   for (let daysAgo = 30; daysAgo >= 1; daysAgo--) {
     const date = addDays(today, -daysAgo);
 
-    const habitIds = habits.flatMap((habit, index) => {
+    const habitIds = created.flatMap((habit, index) => {
       const isScheduled =
         daysAgo <= habit.startDaysAgo &&
         habit.weekDays.includes(date.getUTCDay());
 
-      return isScheduled && completedOn(index, daysAgo) ? [created[index].id] : [];
+      return isScheduled && completedOn(index, daysAgo) ? [habit.id] : [];
     });
 
     if (habitIds.length === 0) continue;
