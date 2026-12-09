@@ -2,12 +2,14 @@ import Fastify from "fastify";
 import cors from "@fastify/cors";
 import { ZodError } from "zod";
 import { createHabitRoute } from "./routes/create-habit";
+import { toggleHabitRoute } from "./routes/toggle-habit";
 
 export function buildApp() {
   const app = Fastify();
 
   app.register(cors);
   app.register(createHabitRoute);
+  app.register(toggleHabitRoute);
 
   app.setErrorHandler((error, _request, reply) => {
     if (error instanceof ZodError) {
