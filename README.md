@@ -21,11 +21,11 @@ A habit tracker with a REST API, a web app and a mobile app, written in TypeScri
 
 ## Structure
 
-| Folder | Stack |
-|---|---|
-| `server/` | Node.js, Fastify, Prisma, SQLite, Zod, Vitest |
-| `web/` | React, TypeScript, Vite, Tailwind CSS, TanStack Query, Radix UI, Vitest, Playwright |
-| `mobile/` | React Native, Expo, NativeWind (not updated yet) |
+| Folder    | Stack                                                                               |
+| --------- | ----------------------------------------------------------------------------------- |
+| `server/` | Node.js, Fastify, Prisma, SQLite, Zod, Vitest                                       |
+| `web/`    | React, TypeScript, Vite, Tailwind CSS, TanStack Query, Radix UI, Vitest, Playwright |
+| `mobile/` | React Native, Expo, NativeWind (not updated yet)                                    |
 
 ## Running locally
 
@@ -81,13 +81,13 @@ The end-to-end tests start their own API on port 3334 with a fresh database, so 
 
 The heatmap can be used without a mouse:
 
-| Key | Action |
-|---|---|
-| `Tab` | Move into the heatmap (lands on the last focused day, today by default) |
-| Arrow keys | Previous or next day (up/down), previous or next week (left/right) |
-| `Home` / `End` | First visible day / today |
-| `Enter` / `Space` | Open the day's checklist |
-| `Esc` | Close the checklist and return to the day |
+| Key               | Action                                                                  |
+| ----------------- | ----------------------------------------------------------------------- |
+| `Tab`             | Move into the heatmap (lands on the last focused day, today by default) |
+| Arrow keys        | Previous or next day (up/down), previous or next week (left/right)      |
+| `Home` / `End`    | First visible day / today                                               |
+| `Enter` / `Space` | Open the day's checklist                                                |
+| `Esc`             | Close the checklist and return to the day                               |
 
 Each day is announced as, for example, "Monday, June 24, 2024: 2 of 4 habits completed".
 
@@ -95,12 +95,12 @@ Each day is announced as, for example, "Monday, June 24, 2024: 2 of 4 habits com
 
 Dates are calendar days in `YYYY-MM-DD` format and are stored as midnight UTC.
 
-| Method | Route | Description |
-|---|---|---|
-| `POST` | `/habits` | Create a habit. Body: `{ "title": "Read", "weekDays": [1, 3, 5], "startDate"?: "2024-06-24" }`. `weekDays` uses 0 = Sunday … 6 = Saturday. Returns `201 { id }`. |
-| `GET` | `/day?date=2024-06-24` | Habits scheduled for that day (`possibleHabits`) and the ids of the ones completed (`completedHabits`). |
-| `PATCH` | `/habits/:id/toggle` | Mark or unmark a habit. Body: `{ "date"?: "2024-06-24" }` (defaults to today, UTC). Returns `{ date, completed }`. |
-| `GET` | `/summary` | For every day with activity: `{ date, completed, amount }`, where `amount` is how many habits were scheduled. |
+| Method  | Route                  | Description                                                                                                                                                      |
+| ------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST`  | `/habits`              | Create a habit. Body: `{ "title": "Read", "weekDays": [1, 3, 5], "startDate"?: "2024-06-24" }`. `weekDays` uses 0 = Sunday … 6 = Saturday. Returns `201 { id }`. |
+| `GET`   | `/day?date=2024-06-24` | Habits scheduled for that day (`possibleHabits`) and the ids of the ones completed (`completedHabits`).                                                          |
+| `PATCH` | `/habits/:id/toggle`   | Mark or unmark a habit. Body: `{ "date"?: "2024-06-24" }` (defaults to today, UTC). Returns `{ date, completed }`.                                               |
+| `GET`   | `/summary`             | For every day with activity: `{ date, completed, amount }`, where `amount` is how many habits were scheduled.                                                    |
 
 Errors: `400` for invalid input (with Zod `issues`), `404` for an unknown habit, `422` when toggling a future day or a day the habit is not scheduled for.
 
