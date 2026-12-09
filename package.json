@@ -4,7 +4,8 @@
   "workspaces": [
     "packages/*",
     "server",
-    "web"
+    "web",
+    "mobile"
   ],
   "engines": {
     "node": ">=20.19"
@@ -16,7 +17,8 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm test --workspaces --if-present",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "dev:mobile": "npm start -w mobile"
   },
   "devDependencies": {
     "prettier": "^3.10.2"
@@ -26,5 +28,9 @@
     "@prisma/engines@6.19.3": true,
     "prisma@6.19.3": true,
     "esbuild@0.28.2": true
+  },
+  "overrides": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
   }
 }
