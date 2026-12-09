@@ -44,6 +44,7 @@ export function SummaryHeatmap({
   const tabStop =
     focusedDate >= grid.firstDate && focusedDate <= grid.lastDate ? focusedDate : today;
 
+  const todayCell = grid.cells.find((cell) => cell.date === today);
   const width = LEFT + weeks * STEP;
   const height = TOP + 7 * STEP;
 
@@ -68,7 +69,7 @@ export function SummaryHeatmap({
       aria-label={`Habit completion for the last ${weeks} weeks`}
       aria-describedby={helpId}
       viewBox={`0 0 ${width} ${height}`}
-      className="h-auto w-full min-w-[480px] select-none"
+      className="h-auto w-full min-w-[480px] max-w-[640px] select-none"
     >
       <desc id={helpId}>
         Use the arrow keys to move between days and Enter to open a day.
@@ -124,6 +125,17 @@ export function SummaryHeatmap({
             ))}
         </g>
       ))}
+
+      {todayCell && (
+        <circle
+          aria-hidden="true"
+          data-testid="today-marker"
+          cx={LEFT + todayCell.column * STEP + CELL / 2}
+          cy={TOP + todayCell.row * STEP + CELL / 2}
+          r={2}
+          className="pointer-events-none fill-white"
+        />
+      )}
     </svg>
   );
 }
