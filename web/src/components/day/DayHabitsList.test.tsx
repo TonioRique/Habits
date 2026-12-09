@@ -2,7 +2,7 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { delay, http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
-import type { DayDetails } from "../../lib/api";
+import type { DayDetails } from "@habits/shared";
 import { renderWithClient } from "../../test/render";
 import { API, server } from "../../test/server";
 import { DayHabitsList } from "./DayHabitsList";

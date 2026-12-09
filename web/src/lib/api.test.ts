@@ -1,7 +1,8 @@
 import { http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
 import { API, server } from "../test/server";
-import { api, ApiError } from "./api";
+import { ApiError } from "@habits/shared";
+import { api } from "./api";
 
 describe("api", () => {
   it("sends JSON and returns the parsed body", async () => {

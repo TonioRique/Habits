@@ -1,6 +1,6 @@
 import * as Popover from "@radix-ui/react-popover";
 import type { RefObject } from "react";
-import { type DateOnly, formatLongDate } from "../../lib/date";
+import { type DateOnly, formatLongDate } from "@habits/shared";
 import { DayHabitsList } from "./DayHabitsList";
 
 type DayPopoverProps = {

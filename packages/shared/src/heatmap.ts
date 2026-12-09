@@ -1,11 +1,5 @@
-import type { SummaryDay } from "../../lib/api";
-import {
-  addDays,
-  type DateOnly,
-  formatLongDate,
-  fromDateOnly,
-  weekDayOf,
-} from "../../lib/date";
+import type { SummaryDay } from "./types";
+import { addDays, type DateOnly, formatLongDate, fromDateOnly, weekDayOf } from "./date";
 
 export type Level = 0 | 1 | 2 | 3 | 4;
 

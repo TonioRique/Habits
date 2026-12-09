@@ -3,7 +3,7 @@ import { DayPopover } from "./components/day/DayPopover";
 import { Header } from "./components/Header";
 import { HeatmapLegend, SummaryHeatmap } from "./components/heatmap/SummaryHeatmap";
 import { useSummary } from "./hooks/queries";
-import { type DateOnly, today } from "./lib/date";
+import { type DateOnly, today } from "@habits/shared";
 
 export function App() {
   const summary = useSummary();

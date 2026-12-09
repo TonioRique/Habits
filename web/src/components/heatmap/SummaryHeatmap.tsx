@@ -1,7 +1,13 @@
 import { type KeyboardEvent, useId, useMemo, useRef, useState } from "react";
-import type { SummaryDay } from "../../lib/api";
-import type { DateOnly } from "../../lib/date";
-import { buildGrid, describeCell, type HeatmapCell, type Level, moveFocus } from "./grid";
+import {
+  buildGrid,
+  type DateOnly,
+  describeCell,
+  type HeatmapCell,
+  type Level,
+  moveFocus,
+  type SummaryDay,
+} from "@habits/shared";
 
 const CELL = 14;
 const GAP = 4;
