@@ -117,6 +117,7 @@ export function describeCell(
   cell: Pick<HeatmapCell, "date" | "completed" | "amount">,
 ): string {
   const date = formatLongDate(cell.date);
-  if (cell.amount === 0) return `${date}: no habits scheduled`;
+  // Days missing from the summary had no activity; their schedule is unknown here.
+  if (cell.completed === 0) return `${date}: no habits completed`;
   return `${date}: ${cell.completed} of ${cell.amount} habits completed`;
 }

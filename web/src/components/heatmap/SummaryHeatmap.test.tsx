@@ -35,7 +35,7 @@ describe("SummaryHeatmap", () => {
       }),
     ).toHaveAttribute("data-level", "2");
     expect(
-      screen.getByRole("gridcell", { name: /June 23, 2024: no habits scheduled/ }),
+      screen.getByRole("gridcell", { name: /June 23, 2024: no habits completed/ }),
     ).toHaveAttribute("data-level", "0");
   });
 
