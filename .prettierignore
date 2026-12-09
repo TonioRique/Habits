@@ -5,4 +5,5 @@ playwright-report
 test-results
 package-lock.json
 server/prisma/migrations
-mobile
+mobile/.expo
+mobile/expo-env.d.ts
