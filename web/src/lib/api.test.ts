@@ -44,8 +44,6 @@ describe("api", () => {
       http.get(`${API}/summary`, () => new HttpResponse("oops", { status: 500 })),
     );
 
-    await expect(api.getSummary()).rejects.toThrow(
-      "Request failed with status 500",
-    );
+    await expect(api.getSummary()).rejects.toThrow("Request failed with status 500");
   });
 });

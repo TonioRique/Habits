@@ -1,12 +1,7 @@
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import { prisma } from "../lib/prisma";
-import {
-  latestAllowedDay,
-  parseDateOnly,
-  startOfUtcDay,
-  toDateOnly,
-} from "../lib/date";
+import { latestAllowedDay, parseDateOnly, startOfUtcDay, toDateOnly } from "../lib/date";
 import { dateOnly } from "./schemas";
 
 const toggleParams = z.object({ id: z.uuid() });
@@ -28,9 +23,7 @@ export async function toggleHabitRoute(app: FastifyInstance) {
     }
 
     if (day > latestAllowedDay()) {
-      return reply
-        .status(422)
-        .send({ message: "Cannot complete a habit in the future" });
+      return reply.status(422).send({ message: "Cannot complete a habit in the future" });
     }
 
     const isScheduled =
@@ -38,9 +31,7 @@ export async function toggleHabitRoute(app: FastifyInstance) {
       habit.weekDays.some((item) => item.week_day === day.getUTCDay());
 
     if (!isScheduled) {
-      return reply
-        .status(422)
-        .send({ message: "Habit is not scheduled for this day" });
+      return reply.status(422).send({ message: "Habit is not scheduled for this day" });
     }
 
     const { id: dayId } = await prisma.day.upsert({

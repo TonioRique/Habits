@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { addDays, formatLongDate, fromDateOnly, toDateOnly, today, weekDayOf } from "./date";
+import {
+  addDays,
+  formatLongDate,
+  fromDateOnly,
+  toDateOnly,
+  today,
+  weekDayOf,
+} from "./date";
 
 describe("date helpers", () => {
   it("uses the local calendar day, not UTC", () => {

@@ -22,8 +22,16 @@ describe("GET /summary", () => {
   });
 
   it("counts completed and possible habits per day, sorted by date", async () => {
-    const gym = await createHabit(app, { title: "Gym", weekDays: [1, 3], startDate: MONDAY });
-    const read = await createHabit(app, { title: "Read", weekDays: [1, 2, 3], startDate: MONDAY });
+    const gym = await createHabit(app, {
+      title: "Gym",
+      weekDays: [1, 3],
+      startDate: MONDAY,
+    });
+    const read = await createHabit(app, {
+      title: "Read",
+      weekDays: [1, 2, 3],
+      startDate: MONDAY,
+    });
     await createHabit(app, { title: "Swim", weekDays: [1, 3], startDate: TUESDAY });
 
     await toggleHabit(app, gym, WEDNESDAY);
@@ -41,7 +49,11 @@ describe("GET /summary", () => {
   });
 
   it("keeps a day with zero completed habits after unmarking", async () => {
-    const gym = await createHabit(app, { title: "Gym", weekDays: [1], startDate: MONDAY });
+    const gym = await createHabit(app, {
+      title: "Gym",
+      weekDays: [1],
+      startDate: MONDAY,
+    });
 
     await toggleHabit(app, gym, MONDAY);
     await toggleHabit(app, gym, MONDAY);

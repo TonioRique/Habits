@@ -31,7 +31,11 @@ describe("GET /day", () => {
   });
 
   it("lists the habits completed on that day", async () => {
-    const gym = await createHabit(app, { title: "Gym", weekDays: [1], startDate: MONDAY });
+    const gym = await createHabit(app, {
+      title: "Gym",
+      weekDays: [1],
+      startDate: MONDAY,
+    });
     await createHabit(app, { title: "Read", weekDays: [1], startDate: MONDAY });
     await toggleHabit(app, gym, MONDAY);
 

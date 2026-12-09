@@ -45,7 +45,9 @@ describe("SummaryHeatmap", () => {
     expect(todayCell).toHaveAttribute("aria-current", "date");
     expect(todayCell).toHaveAttribute("tabindex", "0");
     expect(
-      screen.getAllByRole("gridcell").filter((cell) => cell.getAttribute("tabindex") === "0"),
+      screen
+        .getAllByRole("gridcell")
+        .filter((cell) => cell.getAttribute("tabindex") === "0"),
     ).toHaveLength(1);
   });
 

@@ -40,7 +40,9 @@ describe("App", () => {
     await user.click(cell);
 
     const popover = await screen.findByRole("dialog");
-    expect(within(popover).getByRole("heading", { name: "June 24, 2024" })).toBeInTheDocument();
+    expect(
+      within(popover).getByRole("heading", { name: "June 24, 2024" }),
+    ).toBeInTheDocument();
     expect(await within(popover).findByRole("checkbox", { name: "Gym" })).toBeChecked();
 
     await user.keyboard("{Escape}");

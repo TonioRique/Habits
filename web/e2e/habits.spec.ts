@@ -73,7 +73,9 @@ test("complete a habit using only the keyboard", async ({ page }) => {
   await expect(todayCell).toBeFocused();
 
   await page.keyboard.press("Enter");
-  const habit = page.getByRole("dialog").getByRole("checkbox", { name: "Read a chapter" });
+  const habit = page
+    .getByRole("dialog")
+    .getByRole("checkbox", { name: "Read a chapter" });
   await habit.focus();
   await page.keyboard.press("Space");
   await expect(habit).toBeChecked();

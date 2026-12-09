@@ -72,7 +72,14 @@ export function buildGrid(
       const completed = day?.completed ?? 0;
       const amount = day?.amount ?? 0;
 
-      cells.push({ date, column, row, completed, amount, level: levelFor(completed, amount) });
+      cells.push({
+        date,
+        column,
+        row,
+        completed,
+        amount,
+        level: levelFor(completed, amount),
+      });
     }
   }
 

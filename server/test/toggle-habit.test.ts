@@ -62,7 +62,11 @@ describe("PATCH /habits/:id/toggle", () => {
   });
 
   it("rejects a day before the habit started", async () => {
-    const id = await createHabit(app, { title: "Gym", weekDays: [1], startDate: TUESDAY });
+    const id = await createHabit(app, {
+      title: "Gym",
+      weekDays: [1],
+      startDate: TUESDAY,
+    });
 
     const response = await toggleHabit(app, id, MONDAY);
 

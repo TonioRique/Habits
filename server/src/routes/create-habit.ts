@@ -23,9 +23,7 @@ export async function createHabitRoute(app: FastifyInstance) {
     const habit = await prisma.habit.create({
       data: {
         title,
-        created_at: startDate
-          ? parseDateOnly(startDate)
-          : startOfUtcDay(new Date()),
+        created_at: startDate ? parseDateOnly(startDate) : startOfUtcDay(new Date()),
         weekDays: {
           create: weekDays.map((weekDay) => ({ week_day: weekDay })),
         },

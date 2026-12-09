@@ -60,7 +60,11 @@ describe("NewHabitDialog", () => {
     await user.click(screen.getByRole("button", { name: "Confirm" }));
 
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
-    expect(body).toEqual({ title: "Meditate", weekDays: [1, 3], startDate: "2024-06-24" });
+    expect(body).toEqual({
+      title: "Meditate",
+      weekDays: [1, 3],
+      startDate: "2024-06-24",
+    });
     expect(screen.getByRole("button", { name: "New habit" })).toHaveFocus();
   });
 

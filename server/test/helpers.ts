@@ -21,11 +21,7 @@ export async function createHabit(
   return response.json<{ id: string }>().id;
 }
 
-export async function toggleHabit(
-  app: FastifyInstance,
-  id: string,
-  date?: string,
-) {
+export async function toggleHabit(app: FastifyInstance, id: string, date?: string) {
   return app.inject({
     method: "PATCH",
     url: `/habits/${id}/toggle`,

@@ -9,9 +9,7 @@ import {
 
 describe("date helpers", () => {
   it("parses a date-only string as midnight UTC", () => {
-    expect(parseDateOnly("2024-06-28").toISOString()).toBe(
-      "2024-06-28T00:00:00.000Z",
-    );
+    expect(parseDateOnly("2024-06-28").toISOString()).toBe("2024-06-28T00:00:00.000Z");
   });
 
   it("formats a date back to a date-only string", () => {
@@ -25,9 +23,7 @@ describe("date helpers", () => {
   });
 
   it("adds whole days across month boundaries", () => {
-    expect(toDateOnly(addDays(parseDateOnly("2024-02-28"), 2))).toBe(
-      "2024-03-01",
-    );
+    expect(toDateOnly(addDays(parseDateOnly("2024-02-28"), 2))).toBe("2024-03-01");
   });
 
   it("allows up to one day ahead of the current UTC day", () => {

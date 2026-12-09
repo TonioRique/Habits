@@ -10,6 +10,11 @@ rmSync(resolve(serverDir, "prisma/e2e.db"), { force: true });
 rmSync(resolve(serverDir, "prisma/e2e.db-journal"), { force: true });
 execSync("npx prisma migrate deploy", { cwd: serverDir, env, stdio: "ignore" });
 
-const api = spawn("npx tsx src/server.ts", { cwd: serverDir, env, stdio: "inherit", shell: true });
+const api = spawn("npx tsx src/server.ts", {
+  cwd: serverDir,
+  env,
+  stdio: "inherit",
+  shell: true,
+});
 process.on("SIGTERM", () => api.kill());
 api.on("exit", (code) => process.exit(code ?? 0));

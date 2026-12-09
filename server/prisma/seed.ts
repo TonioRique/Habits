@@ -45,8 +45,7 @@ async function main() {
 
     const habitIds = created.flatMap((habit, index) => {
       const isScheduled =
-        daysAgo <= habit.startDaysAgo &&
-        habit.weekDays.includes(date.getUTCDay());
+        daysAgo <= habit.startDaysAgo && habit.weekDays.includes(date.getUTCDay());
 
       return isScheduled && completedOn(index, daysAgo) ? [habit.id] : [];
     });

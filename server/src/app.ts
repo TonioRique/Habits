@@ -34,9 +34,7 @@ export function buildApp() {
   return app;
 }
 
-function isClientError(
-  error: unknown,
-): error is { statusCode: number; message: string } {
+function isClientError(error: unknown): error is { statusCode: number; message: string } {
   return (
     error instanceof Error &&
     "statusCode" in error &&

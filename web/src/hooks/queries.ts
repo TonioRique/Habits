@@ -1,8 +1,4 @@
-import {
-  useMutation,
-  useQuery,
-  useQueryClient,
-} from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, type DayDetails, type NewHabit, type SummaryDay } from "../lib/api";
 import type { DateOnly } from "../lib/date";
 
@@ -91,10 +87,7 @@ export function useToggleHabit() {
   });
 }
 
-export function upsertSummaryDay(
-  summary: SummaryDay[],
-  day: SummaryDay,
-): SummaryDay[] {
+export function upsertSummaryDay(summary: SummaryDay[], day: SummaryDay): SummaryDay[] {
   const others = summary.filter((item) => item.date !== day.date);
   return [...others, day].sort((a, b) => a.date.localeCompare(b.date));
 }
