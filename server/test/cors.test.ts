@@ -18,4 +18,24 @@ describe("CORS", () => {
     expect(response.statusCode).toBe(204);
     expect(response.headers["access-control-allow-methods"]).toContain("PATCH");
   });
+
+  it("only allows the configured origins in production", async () => {
+    const app = buildApp({ allowedOrigins: ["https://habits.example.com"] });
+
+    const allowed = await app.inject({
+      method: "GET",
+      url: "/summary",
+      headers: { origin: "https://habits.example.com" },
+    });
+    const blocked = await app.inject({
+      method: "GET",
+      url: "/summary",
+      headers: { origin: "https://other.example.com" },
+    });
+
+    expect(allowed.headers["access-control-allow-origin"]).toBe(
+      "https://habits.example.com",
+    );
+    expect(blocked.headers["access-control-allow-origin"]).toBeUndefined();
+  });
 });
