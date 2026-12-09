@@ -47,7 +47,11 @@ test("create a habit, complete it today and see the heatmap update", async ({ pa
   const popover = page.getByRole("dialog");
   const habit = popover.getByRole("checkbox", { name: "Drink water" });
   await expect(habit).not.toBeChecked();
-  await habit.check();
+  // The checkbox follows the query cache, which updates a few milliseconds
+  // after the click (once in-flight fetches are cancelled). check() asserts
+  // immediately, so click and let the retrying assertion wait instead.
+  await habit.click();
+  await expect(habit).toBeChecked();
 
   await expect(popover.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "100");
   await expect(todayCell).toHaveAccessibleName(/1 of 1 habits completed/);
