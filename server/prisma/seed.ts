@@ -1,7 +1,5 @@
-import { PrismaClient } from "@prisma/client";
 import { addDays, parseDateOnly } from "../src/lib/date";
-
-const prisma = new PrismaClient();
+import { prisma } from "../src/lib/prisma";
 
 const EVERY_DAY = [0, 1, 2, 3, 4, 5, 6];
 const WEEKDAYS = [1, 2, 3, 4, 5];
