@@ -6,10 +6,17 @@ import { dayRoute } from "./routes/day";
 import { toggleHabitRoute } from "./routes/toggle-habit";
 import { summaryRoute } from "./routes/summary";
 
-export function buildApp() {
+export type AppOptions = {
+  allowedOrigins?: string[];
+};
+
+export function buildApp({ allowedOrigins }: AppOptions = {}) {
   const app = Fastify();
 
-  app.register(cors, { methods: ["GET", "POST", "PATCH"] });
+  app.register(cors, {
+    origin: allowedOrigins ?? "*",
+    methods: ["GET", "POST", "PATCH"],
+  });
   app.register(createHabitRoute);
   app.register(dayRoute);
   app.register(toggleHabitRoute);

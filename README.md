@@ -105,6 +105,26 @@ Dates are calendar days in `YYYY-MM-DD` format and are stored as midnight UTC.
 
 Errors: `400` for invalid input (with Zod `issues`), `404` for an unknown habit, `422` when toggling a future day or a day the habit is not scheduled for.
 
+## Deployment
+
+Everything runs on free plans:
+
+| Part     | Service                   | Notes                                                                                                                    |
+| -------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Web app  | Vercel (Hobby)            | Root directory `web`, with `VITE_API_URL` set to the API address                                                         |
+| API      | Render (Free web service) | Configured by [`render.yaml`](render.yaml). It sleeps when idle, so the first request after a while takes about a minute |
+| Database | Turso (Free)              | SQLite in the cloud. The API uses it through Prisma's libSQL adapter when `TURSO_DATABASE_URL` is set                    |
+
+Setting up the database once:
+
+```bash
+export TURSO_DATABASE_URL="libsql://…" TURSO_AUTH_TOKEN="…"
+npm run db:migrate:turso -w server   # applies the Prisma migrations
+npx -w server prisma db seed          # optional sample data
+```
+
+The API reads `CORS_ORIGIN` (comma-separated) to allow only the web app's address. The mobile app is not affected by CORS.
+
 ## Status
 
 - [x] Database schema and migrations
